@@ -84,6 +84,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    timeout-minutes: 180
     steps:
       - name: Clone repository
         uses: actions/checkout@v4
@@ -142,6 +143,8 @@ jobs:
         if: "${{ github.event.inputs.plugin != '' }}"
         run: echo "PLUGIN=--plugin ${{ github.event.inputs.plugin }}" >> $GITHUB_ENV
       - name: Build Termux
+        env:
+          TERMUX_PKG_MAKE_PROCESSES: "2"
         run: |
           ./build-termux.sh \
                 $ADDITIONAL_PACKAGES \
