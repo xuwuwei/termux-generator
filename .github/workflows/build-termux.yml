@@ -143,34 +143,34 @@ jobs:
         if: "${{ github.event.inputs.plugin != '' }}"
         run: echo "PLUGIN=--plugin ${{ github.event.inputs.plugin }}" >> $GITHUB_ENV
       - name: Add swap space
-      run: |
-        sudo fallocate -l 8G /swapfile
-        sudo chmod 600 /swapfile
-        sudo mkswap /swapfile
-        sudo swapon /swapfile
-        free -h
-    - name: Build Termux
+        run: |
+          sudo fallocate -l 8G /swapfile
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          free -h
+      - name: Build Termux
         env:
           TERMUX_PKG_MAKE_PROCESSES: "2"
         run: |
           ./build-termux.sh \
-                $ADDITIONAL_PACKAGES \
-                $TERMUX_APP__PACKAGE_NAME \
-                $TERMUX_APP_TYPE \
-                $BOOTSTRAP_ARCHITECTURES \
-                $DISABLE_BOOTSTRAP_SECOND_STAGE \
-                $ENABLE_SSH_SERVER \
-                $DISABLE_BOOTSTRAP \
-                $DISABLE_TERMINAL \
-                $DISABLE_TASKER \
-                $DISABLE_FLOAT \
-                $DISABLE_WIDGET \
-                $DISABLE_API \
-                $DISABLE_BOOT \
-                $DISABLE_STYLING \
-                $DISABLE_GUI \
-                $DISABLE_X11 \
-                $PLUGIN
+            $ADDITIONAL_PACKAGES \
+            $TERMUX_APP__PACKAGE_NAME \
+            $TERMUX_APP_TYPE \
+            $BOOTSTRAP_ARCHITECTURES \
+            $DISABLE_BOOTSTRAP_SECOND_STAGE \
+            $ENABLE_SSH_SERVER \
+            $DISABLE_BOOTSTRAP \
+            $DISABLE_TERMINAL \
+            $DISABLE_TASKER \
+            $DISABLE_FLOAT \
+            $DISABLE_WIDGET \
+            $DISABLE_API \
+            $DISABLE_BOOT \
+            $DISABLE_STYLING \
+            $DISABLE_GUI \
+            $DISABLE_X11 \
+            $PLUGIN
       - name: Upload artifacts
         uses: actions/upload-artifact@v4.6.0
         with:
