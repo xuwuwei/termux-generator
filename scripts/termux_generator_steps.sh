@@ -131,6 +131,9 @@ EOF
     # I keep track of these, so contact me if you think it's time to remove one from this blocklist
     rm -rf termux-packages-main/packages/swift # https://github.com/termux/termux-packages/issues/26246
     rm -rf termux-packages-main/packages/zeronet # https://github.com/termux/termux-packages/pull/25367
+    # Use GNU official source instead of mirrors.kernel.org which times out on GitHub runners.
+    find termux-packages-main/packages -type f -name 'build.sh' -print0 | \
+      xargs -0 sed -i 's|https://mirrors.kernel.org/gnu/|https://ftp.gnu.org/gnu/|g'
 }
 
 # Funktion, um die App zu patchen
